@@ -19,6 +19,10 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 ## Repository layout
 
 ```
+README.md
+CONTRIBUTING.md
+.gitignore
+.github/app-template/
 umbrel-app-store.yml
 hilton-aiostreams/
   umbrel-app.yml
@@ -29,6 +33,8 @@ hilton-aiostreams/
 ## Adding more apps
 
 Create a separate `hilton-<app-name>/` directory for each application. Include its own `umbrel-app.yml`, `docker-compose.yml`, and any required data directories or supporting files. Match the manifest ID to the directory name, use a unique host port, and keep app-specific secrets and persistent data separate. Update the app index above. The root store manifest and repository URL remain unchanged.
+
+Use the reusable examples in `.github/app-template/` and the [contribution guide](CONTRIBUTING.md) when packaging another app.
 
 See the [official community app store template](https://github.com/getumbrel/umbrel-community-app-store) for packaging conventions.
 
