@@ -1,0 +1,23 @@
+manifestVersion: 1
+id: hilton-aiostreams
+name: AIOStreams
+tagline: Aggregate and organize your media add-ons
+icon: "https://raw.githubusercontent.com/Viren070/AIOStreams/main/branding/PNG/Logo-Gradient.png"
+category: media
+version: "2.38.1"
+port: 39170
+description: >-
+  Self-hosted AIOStreams combines compatible media add-ons and services into
+  a configurable interface. Configure your own authorized sources after installation.
+developer: Viren070
+website: https://aiostreams.org
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+repo: https://github.com/Viren070/AIOStreams
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+gallery: []
+releaseNotes: Initial community package.
+dependencies: []
+path: "/"
+defaultUsername: ""
+defaultPassword: ""
