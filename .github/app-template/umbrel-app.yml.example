@@ -1,0 +1,21 @@
+manifestVersion: 1
+id: hilton-example
+name: Example
+tagline: Replace with a short description
+category: media
+version: "0.0.0"
+port: 4000
+description: Replace with app description.
+icon: https://example.com/icon.png
+developer: Upstream developer
+website: https://example.com
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+repo: https://example.com
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+gallery: []
+releaseNotes: Initial package.
+dependencies: []
+path: "/"
+defaultUsername: ""
+defaultPassword: ""
