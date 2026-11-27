@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+data_dir="${APP_DATA_ROOT:-${APP_DATA_DIR}/data}"
+# The pinned image runs as appuser (UID and GID 996).
+install -d -m 0750 -o 996 -g 996 "$data_dir/uploads" "$data_dir/output" "$data_dir/models"

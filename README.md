@@ -18,6 +18,7 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 | Telegram Bot API | Developer | 39171 | [Source](https://github.com/tdlib/telegram-bot-api) |
 | TG Bot Studio | Developer | 39172 | [Source](https://github.com/sametcn99/tg-bot-studio) |
 | Qdrant | Developer | 39173 | [Source](https://github.com/qdrant/qdrant) |
+| OpenShorts | Media | 39177 | [Source](https://github.com/mutonby/openshorts) |
 
 ## Repository layout
 
@@ -58,6 +59,10 @@ Sign in with the app password shown by Umbrel and add your BotFather tokens. The
 ### Qdrant
 
 Umbrel opens the dashboard at `/dashboard`. Paste the app password shown by Umbrel into the dashboard when it asks for an API key. Host-local clients can connect directly at `127.0.0.1:39175` (HTTP) or `127.0.0.1:39176` (gRPC) with that key. The app uses the [upstream brandmark](https://qdrant.tech/brand-resources/) and [dashboard screenshot](https://qdrant.tech/documentation/web-ui/).
+
+### OpenShorts
+
+Open the app and add your Gemini API key in OpenShorts Settings to select highlights. Start with a short source video on an 8 GB Umbrel. The pinned OpenShorts v8 community image runs on x86-64, downloads about 5.7 GB before extraction, and processes one job at a time with CPU transcription. The first transcription downloads a Whisper model. Uploads, generated clips, and the model cache use Umbrel app storage. OpenShorts expires jobs after 24 hours by default, so download any clips you want to keep.
 
 ## Support
 

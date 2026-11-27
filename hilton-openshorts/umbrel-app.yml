@@ -1,0 +1,31 @@
+manifestVersion: 1
+id: hilton-openshorts
+name: OpenShorts
+tagline: Turn long videos into vertical clips with AI
+category: media
+version: "8.0.0"
+port: 39177
+description: >-
+  Turn long videos into vertical clips for YouTube Shorts, Instagram Reels,
+  and TikTok. Upload a video or paste a supported link to find highlights,
+  reframe subjects, and add captions. Add a Gemini API key in OpenShorts
+  Settings to select highlights. This package uses the OpenShorts v8 community
+  image for x86-64 devices, processes one job at a time on the CPU, and
+  recommends at least 8 GB of RAM.
+developer: OpenShorts
+website: https://www.openshorts.app/
+repo: https://github.com/mutonby/openshorts
+path: "/"
+icon: https://raw.githubusercontent.com/mutonby/openshorts/cc07e6d1cd84bdbdba4f635949e26ed8433444c9/dashboard/public/logo-openshorts.png
+gallery:
+  - https://raw.githubusercontent.com/mutonby/openshorts/cc07e6d1cd84bdbdba4f635949e26ed8433444c9/dashboard/public/screens/app-editor.webp
+  - https://raw.githubusercontent.com/mutonby/openshorts/cc07e6d1cd84bdbdba4f635949e26ed8433444c9/dashboard/public/screens/app-clipcard.webp
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package based on the OpenShorts v8 Docker image.
+dependencies: []
+storage:
+  dataRoot: data
+backupIgnore:
+  - data/models

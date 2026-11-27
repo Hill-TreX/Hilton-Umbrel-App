@@ -1,0 +1,30 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-openshorts_server_1
+      APP_PORT: 3000
+
+  server:
+    image: derryabhi/openshorts:v8@sha256:b8976f603e796980e9d1d2294f8fdfbd0d0b9db03ffde274b73eb949cdcb90c5
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      WHISPER_MODEL: small
+      WHISPER_DEVICE: cpu
+      WHISPER_COMPUTE: int8
+      MAX_CONCURRENT_JOBS: "1"
+    volumes:
+      - "${APP_DATA_DIR}/data/uploads:/app/uploads"
+      - "${APP_DATA_DIR}/data/output:/app/output"
+      - "${APP_DATA_DIR}/data/models:/app/.cache/huggingface"
+      - "${APP_DATA_DIR}/nginx-upload.conf:/etc/nginx/conf.d/umbrel-upload.conf:ro"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:3000/health/ready >/dev/null && curl -fsS http://127.0.0.1:3100/health >/dev/null
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
