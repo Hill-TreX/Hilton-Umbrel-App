@@ -1,0 +1,18 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-qdrant_server_1
+      APP_PORT: 6333
+
+  server:
+    image: qdrant/qdrant:v1.20.2
+    restart: on-failure
+    init: true
+    environment:
+      QDRANT__SERVICE__API_KEY: "${APP_PASSWORD}"
+    ports:
+      - "127.0.0.1:39175:6333"
+      - "127.0.0.1:39176:6334"
+    volumes:
+      - "${APP_DATA_DIR}/data/storage:/qdrant/storage"
+      - "${APP_DATA_DIR}/data/snapshots:/qdrant/snapshots"

@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: hilton-tg-bot-studio
+name: TG Bot Studio
+tagline: Manage Telegram bots and Mini Apps in one dashboard
+category: developer
+version: "1.0.0"
+port: 39172
+description: >-
+  Connect your Telegram bots and manage them from one self-hosted dashboard.
+  Set up commands and auto-replies, moderate groups, schedule channel posts,
+  broadcast to your bot’s audience, and configure Telegram Mini Apps. The
+  Studio keeps its SQLite database and backups on your Umbrel. Add a BotFather
+  token for each bot. Mini Apps used from Telegram need an HTTPS URL reachable
+  by their users.
+developer: sametcn99
+website: https://github.com/sametcn99/tg-bot-studio
+repo: https://github.com/sametcn99/tg-bot-studio
+path: "/"
+deterministicPassword: true
+icon: "https://raw.githubusercontent.com/Hill-TreX/Hilton-Umbrel-App/main/hilton-tg-bot-studio/icon.svg"
+gallery:
+  - "https://raw.githubusercontent.com/Hill-TreX/Hilton-Umbrel-App/main/hilton-tg-bot-studio/reference.svg"
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package.
+dependencies: []
+storage:
+  dataRoot: data

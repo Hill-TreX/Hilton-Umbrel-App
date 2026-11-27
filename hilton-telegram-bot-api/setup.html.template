@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram Bot API • Hilton</title>
+<style>
+  body { background: #101b2b; color: #e9f4ff; font: 1rem/1.6 system-ui, sans-serif; margin: 0; }
+  main { margin: 9vh auto; max-width: 42rem; padding: 0 1.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.16; margin-bottom: .5rem; }
+  h2 { margin: 0 0 .65rem; font-size: 1.25rem; }
+  section { border: 1px solid #304863; background: #17263b; border-radius: 1rem; margin: 1rem 0; padding: 1.25rem; }
+  ol { padding-left: 1.25rem; margin-bottom: 0; }
+  a, code { color: #8bd7ff; }
+</style>
+<main>
+  <h1>Telegram Bot API</h1>
+  <p>Run Telegram’s Bot API in local mode on Umbrel.</p>
+  <section>
+    <h2>Set up your server</h2>
+    <ol>
+      <li>Get an API ID and API hash from <a href="https://my.telegram.org/">my.telegram.org</a>.</li>
+      <li>In Umbrel app settings, set <code>TELEGRAM_API_ID</code> and <code>TELEGRAM_API_HASH</code>, then apply the changes.</li>
+      <li>On the Umbrel host, use <code>http://127.0.0.1:39174</code> as your bot client’s API base URL.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Moving an existing bot?</h2>
+    Use Telegram’s <a href="https://core.telegram.org/bots/api#logout">logOut instructions</a> before switching the client’s base URL.
+  </section>
+</main>
+</html>

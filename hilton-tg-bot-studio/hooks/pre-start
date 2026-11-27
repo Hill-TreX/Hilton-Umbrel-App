@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+studio_data_dir="${APP_DATA_ROOT:-${APP_DATA_DIR}/data}"
+mkdir -p "$studio_data_dir"
+# The upstream image runs as Bun's non-root user.
+chown 1000:1000 "$studio_data_dir"

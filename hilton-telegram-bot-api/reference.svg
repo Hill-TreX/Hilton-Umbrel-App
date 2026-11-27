@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Telegram Bot API local deployment reference">
+  <rect width="1280" height="720" fill="#101b2b"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="80" y="87" fill="#8bd7ff" font-size="25" font-weight="650">Deployment reference</text>
+    <text x="80" y="166" fill="#edf7ff" font-size="66" font-weight="700">Telegram Bot API</text>
+    <text x="80" y="218" fill="#b4c8de" font-size="29">Run the Telegram Bot API server on your Umbrel.</text>
+    <rect x="80" y="300" width="320" height="190" rx="22" fill="#17263b" stroke="#456380" stroke-width="2"/>
+    <rect x="480" y="300" width="320" height="190" rx="22" fill="#17649d"/>
+    <rect x="880" y="300" width="320" height="190" rx="22" fill="#17263b" stroke="#456380" stroke-width="2"/>
+    <g fill="none" stroke="#8bd7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M421 395h37m-12-12 12 12-12 12M821 395h37m-12-12 12 12-12 12"/>
+    </g>
+    <g text-anchor="middle" fill="#edf7ff" font-size="29" font-weight="650">
+      <text x="240" y="383">Bot client</text><text x="640" y="383">Local Bot API</text><text x="1040" y="383">Telegram</text>
+    </g>
+    <g text-anchor="middle" fill="#c1d6ea" font-size="21">
+      <text x="240" y="430">Runs on the Umbrel host</text><text x="640" y="430">Loopback port 39174</text><text x="1040" y="430">Messages and updates</text>
+    </g>
+    <line x1="80" x2="1200" y1="560" y2="560" stroke="#456380"/>
+    <text x="80" y="615" fill="#b4c8de" font-size="24">Set your Telegram API ID and hash in Umbrel app settings.</text>
+  </g>
+</svg>

@@ -15,6 +15,9 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 | App | Category | Port | Upstream |
 | --- | --- | --- | --- |
 | AIOStreams | Media | 39170 | [Source](https://github.com/Viren070/AIOStreams) |
+| Telegram Bot API | Developer | 39171 | [Source](https://github.com/tdlib/telegram-bot-api) |
+| TG Bot Studio | Developer | 39172 | [Source](https://github.com/sametcn99/tg-bot-studio) |
+| Qdrant | Developer | 39173 | [Source](https://github.com/qdrant/qdrant) |
 
 ## Repository layout
 
@@ -43,6 +46,18 @@ See the [official community app store template](https://github.com/getumbrel/umb
 ### AIOStreams
 
 Uses the upstream container, Umbrel per-app secret and persistent SQLite storage. Keep on a trusted local network; use authorized media sources only. Umbrel proxy authentication is retained; external API clients may need additional configuration. Installation and playback have not yet been tested on physical Umbrel hardware.
+
+### Telegram Bot API
+
+Set `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` in the app’s Umbrel settings. This requires umbrelOS with support for app environment settings. The app opens a setup page. The API listens on `127.0.0.1:39174` on the Umbrel host. Move an existing bot using the [upstream migration steps](https://github.com/tdlib/telegram-bot-api#moving-a-bot-to-a-local-server). A client using `getFile` in local mode must be able to read the files returned by the server.
+
+### TG Bot Studio
+
+Sign in with the app password shown by Umbrel and add your BotFather tokens. The first install builds the pinned upstream source on your Umbrel because the project does not publish a container image. Studio uses Telegram’s cloud Bot API by default. Mini Apps used from Telegram need a reachable HTTPS URL.
+
+### Qdrant
+
+Umbrel opens the dashboard at `/dashboard`. Paste the app password shown by Umbrel into the dashboard when it asks for an API key. Host-local clients can connect directly at `127.0.0.1:39175` (HTTP) or `127.0.0.1:39176` (gRPC) with that key. The app uses the [upstream brandmark](https://qdrant.tech/brand-resources/) and [dashboard screenshot](https://qdrant.tech/documentation/web-ui/).
 
 ## Support
 

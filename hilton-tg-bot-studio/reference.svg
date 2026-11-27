@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="TG Bot Studio feature reference">
+  <rect width="1280" height="720" fill="#14213a"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="80" y="87" fill="#64ddcf" font-size="25" font-weight="650">Feature reference</text>
+    <text x="80" y="166" fill="#f0f6ff" font-size="66" font-weight="700">TG Bot Studio</text>
+    <text x="80" y="218" fill="#bdcce1" font-size="29">Manage Telegram bots and Mini Apps from one dashboard.</text>
+    <g fill="#1d304e" stroke="#426384" stroke-width="2">
+      <rect x="80" y="282" width="545" height="146" rx="20"/><rect x="655" y="282" width="545" height="146" rx="20"/>
+      <rect x="80" y="454" width="545" height="146" rx="20"/><rect x="655" y="454" width="545" height="146" rx="20"/>
+    </g>
+    <g fill="#eaf4ff" font-size="29" font-weight="650">
+      <text x="110" y="338">Bot automation</text><text x="685" y="338">Group moderation</text>
+      <text x="110" y="510">Scheduling and broadcasts</text><text x="685" y="510">Telegram Mini Apps</text>
+    </g>
+    <g fill="#bdcce1" font-size="22">
+      <text x="110" y="386">Configure commands and auto-replies.</text><text x="685" y="386">Set rules, filters, and admin tools.</text>
+      <text x="110" y="558">Queue channel posts and audience updates.</text><text x="685" y="558">Configure forms and other in-chat tools.</text>
+    </g>
+  </g>
+</svg>

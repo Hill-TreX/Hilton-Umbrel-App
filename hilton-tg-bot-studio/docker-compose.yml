@@ -1,0 +1,41 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-tg-bot-studio_server_1
+      APP_PORT: 3000
+
+  server:
+    build:
+      context: "https://github.com/sametcn99/tg-bot-studio.git#aadeb562a1e047b271ceab144b6b220343ed2837"
+      # Keep Prisma CLI dependencies for migrations on startup. The pinned
+      # upstream Dockerfile only copies part of the CLI's dependency tree.
+      dockerfile_inline: |
+        FROM oven/bun:1.4.2
+        WORKDIR /app
+        COPY . .
+        RUN bun install --frozen-lockfile --ignore-scripts && bun run build
+        USER bun
+        EXPOSE 3000
+        CMD ["sh", "-c", "bun node_modules/prisma/build/index.js migrate deploy && exec bun dist/server/main.js"]
+    restart: on-failure
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TRUST_PROXY: "1"
+      ADMIN_MASTER_KEY: "${APP_PASSWORD}"
+      JWT_SECRET: "${APP_SEED}"
+      DATA_DIR: /app/data
+      DB_PATH: /app/data/studio.sqlite
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "const response = await fetch('http://127.0.0.1:3000/api/health'); process.exit(response.ok ? 0 : 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    volumes:
+      - "${APP_DATA_DIR}/data:/app/data"

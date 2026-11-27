@@ -1,0 +1,34 @@
+manifestVersion: 1
+id: hilton-telegram-bot-api
+name: Telegram Bot API
+tagline: Run Telegram’s Bot API in local mode
+category: developer
+version: "10.3"
+port: 39171
+description: >-
+  Run Telegram’s official Bot API server on Umbrel using aiogram’s container
+  image. Local mode supports uploads up to 2 GB and downloading files without
+  the cloud Bot API’s size limit. This app provides a setup page and a
+  loopback-only HTTP endpoint for bot clients on the Umbrel host. A Telegram
+  API ID and API hash are required. The server connects to Telegram’s network.
+developer: Telegram
+website: https://core.telegram.org/bots/api
+repo: https://github.com/tdlib/telegram-bot-api
+path: "/"
+environment:
+  - name: TELEGRAM_API_ID
+    services: [server]
+    note: Application API ID from my.telegram.org.
+  - name: TELEGRAM_API_HASH
+    services: [server]
+    note: Application API hash from my.telegram.org.
+icon: "https://raw.githubusercontent.com/Hill-TreX/Hilton-Umbrel-App/main/hilton-telegram-bot-api/icon.svg"
+gallery:
+  - "https://raw.githubusercontent.com/Hill-TreX/Hilton-Umbrel-App/main/hilton-telegram-bot-api/reference.svg"
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package.
+dependencies: []
+storage:
+  dataRoot: data

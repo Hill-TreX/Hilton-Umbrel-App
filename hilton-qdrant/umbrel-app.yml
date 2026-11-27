@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: hilton-qdrant
+name: Qdrant
+tagline: Vector database for similarity and semantic search
+category: developer
+version: "1.20.2"
+port: 39173
+description: >-
+  Store embeddings, search by similarity, and filter results using structured
+  metadata. Use Qdrant for semantic search, recommendations, or
+  retrieval-augmented generation. The Web UI includes a REST console and
+  collection management. Data and snapshots persist on Umbrel. Use the
+  app’s generated password as the Qdrant API key.
+developer: Qdrant
+website: https://qdrant.tech/
+repo: https://github.com/qdrant/qdrant
+path: "/dashboard"
+deterministicPassword: true
+icon: "https://raw.githubusercontent.com/Hill-TreX/Hilton-Umbrel-App/main/hilton-qdrant/icon.svg"
+gallery:
+  - "https://qdrant.tech/docs/gettingstarted/web-ui.png"
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package.
+dependencies: []
+storage:
+  dataRoot: data
