@@ -68,7 +68,7 @@ Open the app and add your Gemini API key in OpenShorts Settings to select highli
 
 ### Camofox Browser
 
-Opening the app shows its health status. For an automation client on your local network, use `http://umbrel.local:39178` with your Umbrel hostname and send the app password as `Authorization: Bearer <app password>`. Treat the password as a secret. The API handles authentication directly, and browser profiles persist in Umbrel app storage.
+Opening the app shows its health status. For an automation client on your local network, use `http://umbrel.local:39178` with your Umbrel hostname and send the app password as `Authorization: Bearer <app password>`. Treat the password as a secret. The API handles authentication directly, and browser profiles persist in Umbrel app storage. The package skips the optional uBlock Origin download on first launch.
 
 ### Chatwoot
 
