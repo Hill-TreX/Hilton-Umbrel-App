@@ -1,0 +1,88 @@
+x-chatwoot: &chatwoot
+  image: chatwoot/chatwoot:v4.20.1-ce@sha256:5c88eb71134268cb702ae902bb399a239175c4dc24b3f0c6d6b3a2533a377e43
+  init: true
+  restart: unless-stopped
+  environment:
+    NODE_ENV: production
+    RAILS_ENV: production
+    INSTALLATION_ENV: docker
+    RAILS_LOG_TO_STDOUT: "true"
+    SECRET_KEY_BASE: "${APP_SEED:?Umbrel app seed is required}"
+    FRONTEND_URL: "http://${DEVICE_DOMAIN_NAME:-umbrel.local}:39179"
+    ENABLE_ACCOUNT_SIGNUP: "false"
+    ACTIVE_STORAGE_SERVICE: local
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    POSTGRES_DATABASE: chatwoot
+    POSTGRES_USERNAME: postgres
+    POSTGRES_PASSWORD: "${APP_PASSWORD:?Umbrel app password is required}"
+    REDIS_URL: redis://redis:6379
+    REDIS_PASSWORD: "${APP_PASSWORD:?Umbrel app password is required}"
+    WEB_CONCURRENCY: "1"
+    SIDEKIQ_CONCURRENCY: "5"
+  volumes:
+    - "${APP_DATA_DIR}/data/storage:/app/storage"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-chatwoot_server_1
+      APP_PORT: 3000
+
+  server:
+    <<: *chatwoot
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    entrypoint: ["docker/entrypoints/rails.sh"]
+    command:
+      - sh
+      - -ec
+      - |
+        bundle exec rails db:chatwoot_prepare
+        exec bundle exec rails s -p 3000 -b 0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+
+  worker:
+    <<: *chatwoot
+    depends_on:
+      server:
+        condition: service_healthy
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    stop_grace_period: 35s
+
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg16-bookworm@sha256:00ba258a66dac104fd5171074a0084462a64a1369d8513f3d0a634e2f24d15bc
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${APP_PASSWORD:?Umbrel app password is required}"
+    volumes:
+      - "${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "chatwoot"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7.4.9-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${APP_PASSWORD:?Umbrel app password is required}"]
+    environment:
+      REDISCLI_AUTH: "${APP_PASSWORD:?Umbrel app password is required}"
+    volumes:
+      - "${APP_DATA_DIR}/data/redis:/data"
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

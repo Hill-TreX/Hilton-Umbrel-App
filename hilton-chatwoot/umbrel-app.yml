@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: hilton-chatwoot
+name: Chatwoot
+tagline: Shared inbox and live chat for customer support
+category: productivity
+version: "4.20.1"
+port: 39179
+description: >-
+  Manage website live chat, email, and connected messaging channels from a
+  shared team inbox. Create your first administrator through the setup wizard.
+  This package includes Chatwoot Community Edition, a background worker,
+  PostgreSQL with pgvector, and Redis. Conversations and attachments
+  are stored on your Umbrel.
+developer: Chatwoot
+website: https://www.chatwoot.com/
+repo: https://github.com/chatwoot/chatwoot
+path: "/"
+icon: https://raw.githubusercontent.com/chatwoot/chatwoot/v4.20.1/public/brand-assets/logo_thumbnail.svg
+gallery: []
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package.
+dependencies: []
+storage:
+  dataRoot: data
+environment:
+  - name: FRONTEND_URL
+    services: [server, worker]
+    note: Set the public HTTPS URL used for widgets, webhooks, and links.

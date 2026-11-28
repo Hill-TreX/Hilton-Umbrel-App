@@ -19,6 +19,8 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 | TG Bot Studio | Developer | 39172 | [Source](https://github.com/sametcn99/tg-bot-studio) |
 | Qdrant | Developer | 39173 | [Source](https://github.com/qdrant/qdrant) |
 | OpenShorts | Media | 39177 | [Source](https://github.com/mutonby/openshorts) |
+| Camofox Browser | Developer | 39178 | [Source](https://github.com/jo-inc/camofox-browser) |
+| Chatwoot | Productivity | 39179 | [Source](https://github.com/chatwoot/chatwoot) |
 
 ## Repository layout
 
@@ -63,6 +65,14 @@ Umbrel opens the dashboard at `/dashboard`. Paste the app password shown by Umbr
 ### OpenShorts
 
 Open the app and add your Gemini API key in OpenShorts Settings to select highlights. Start with a short source video on an 8 GB Umbrel. The pinned OpenShorts v8 community image runs on x86-64, downloads about 5.7 GB before extraction, and processes one job at a time with CPU transcription. The first transcription downloads a Whisper model. Uploads, generated clips, and the model cache use Umbrel app storage. OpenShorts expires jobs after 24 hours by default, so download any clips you want to keep.
+
+### Camofox Browser
+
+Opening the app shows its health status. For an automation client on your local network, use `http://umbrel.local:39178` with your Umbrel hostname and send the app password as `Authorization: Bearer <app password>`. Treat the password as a secret. The API handles authentication directly, and browser profiles persist in Umbrel app storage.
+
+### Chatwoot
+
+Wait for the first startup to prepare the database, then open Chatwoot through Umbrel and complete the first-admin wizard. The local URL defaults to your Umbrel hostname on port 39179. For customer-facing widgets or webhooks, finish onboarding first, set `FRONTEND_URL` in the Umbrel app settings to a reachable HTTPS URL, and turn off **Require Umbrel login** for Chatwoot so customers and integrations can reach it. Chatwoot authenticates staff through its own login. Configure SMTP if you want email invitations or password resets.
 
 ## Support
 

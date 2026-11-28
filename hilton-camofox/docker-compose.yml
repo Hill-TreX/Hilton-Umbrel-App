@@ -1,0 +1,25 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-camofox_server_1
+      APP_PORT: 9377
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: ghcr.io/jo-inc/camofox-browser:1.19.0@sha256:49f8e02f9fb0e191b406845482745efc72f835db06789e3a34e77a6ff1497046
+    init: true
+    restart: unless-stopped
+    shm_size: 512m
+    environment:
+      CAMOFOX_BIND_HOST: 0.0.0.0
+      CAMOFOX_ACCESS_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
+      CAMOFOX_PROFILE_DIR: /data/profiles
+      CAMOFOX_CRASH_REPORT_ENABLED: "false"
+    volumes:
+      - "${APP_DATA_DIR}/data:/data"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9377/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
