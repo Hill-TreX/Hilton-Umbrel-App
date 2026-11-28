@@ -10,15 +10,22 @@ services:
     init: true
     restart: unless-stopped
     shm_size: 512m
+    command: ["sh", "/umbrel-start.sh"]
+    ports:
+      - "127.0.0.1:39180:6080"
     environment:
       CAMOFOX_BIND_HOST: 0.0.0.0
       CAMOFOX_ACCESS_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
       CAMOFOX_PROFILE_DIR: /data/profiles
       CAMOFOX_CRASH_REPORT_ENABLED: "false"
+      ENABLE_VNC: "off"
+      VNC_PASSWORD: ""
+      VNC_BIND: 0.0.0.0
       # Avoid a first-launch download that can block browser startup.
       CAMOFOX_DISABLE_DEFAULT_ADDONS: "true"
     volumes:
       - "${APP_DATA_DIR}/data:/data"
+      - "${APP_DATA_DIR}/umbrel-start.sh:/umbrel-start.sh:ro"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9377/health"]
       interval: 30s

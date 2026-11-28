@@ -3,13 +3,14 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Headless browser automation over a local API
 category: developer
-version: "1.19.0"
+version: "1.19.1"
 port: 39178
 description: >-
   Run a headless Firefox-based browser that automation clients can control
   through an HTTP API. Open the app to view service status. Configure your
   client with the app URL and use the app password shown by Umbrel as the
-  bearer token. Browser profiles are stored on your Umbrel.
+  bearer token. Browser profiles are stored on your Umbrel. Enable the
+  optional noVNC viewer in the app’s advanced settings.
 developer: Jo Inc
 website: https://github.com/jo-inc/camofox-browser
 repo: https://github.com/jo-inc/camofox-browser
@@ -20,7 +21,16 @@ gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Initial Hilton community package.
+releaseNotes: Add a VNC on/off setting and a separate viewer password.
 dependencies: []
 storage:
   dataRoot: data
+environment:
+  - name: ENABLE_VNC
+    services: [server]
+    default: "off"
+    options: ["off", "on"]
+    note: Turn the noVNC viewer on or off. The viewer requires VNC_PASSWORD.
+  - name: VNC_PASSWORD
+    services: [server]
+    note: Set a separate viewer password. VNC authentication uses the first eight characters.

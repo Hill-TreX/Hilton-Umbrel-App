@@ -70,6 +70,8 @@ Open the app and add your Gemini API key in OpenShorts Settings to select highli
 
 Opening the app shows its health status. For an automation client on your local network, use `http://umbrel.local:39178` with your Umbrel hostname and send the app password as `Authorization: Bearer <app password>`. Treat the password as a secret. The API handles authentication directly, and browser profiles persist in Umbrel app storage. The package skips the optional uBlock Origin download on first launch.
 
+To enable the visual browser, open **Camofox Browser → Settings → Advanced → Environment variables**. Set `VNC_PASSWORD` to a separate random eight-character password, select `on` for `ENABLE_VNC`, and click **Apply and restart**. From your computer, run `ssh -N -L 6080:127.0.0.1:39180 umbrel@umbrel.local`, then open `http://localhost:6080/vnc.html` and enter the viewer password. Set `ENABLE_VNC` to `off` and apply again to stop the viewer.
+
 ### Chatwoot
 
 Wait for the first startup to prepare the database, then open Chatwoot through Umbrel and complete the first-admin wizard. The local URL defaults to your Umbrel hostname on port 39179. For customer-facing widgets or webhooks, finish onboarding first, set `FRONTEND_URL` in the Umbrel app settings to a reachable HTTPS URL, and turn off **Require Umbrel login** for Chatwoot so customers and integrations can reach it. Chatwoot authenticates staff through its own login. Configure SMTP if you want email invitations or password resets.
