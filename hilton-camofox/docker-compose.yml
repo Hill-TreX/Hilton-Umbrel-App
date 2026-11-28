@@ -10,7 +10,20 @@ services:
     init: true
     restart: unless-stopped
     shm_size: 512m
-    command: ["sh", "/umbrel-start.sh"]
+    command:
+      - sh
+      - -ec
+      - |
+        # noVNC listens on the container network so Docker can forward it to loopback.
+        # Require a separate VNC password before starting the viewer.
+        if [ -z "$${VNC_PASSWORD:-}" ]; then
+          if [ "$${ENABLE_VNC:-off}" = "on" ]; then
+            printf '%s\n' 'Set VNC_PASSWORD in Umbrel app settings to start noVNC.' >&2
+          fi
+          export ENABLE_VNC=off
+        fi
+
+        exec node "--max-old-space-size=$${MAX_OLD_SPACE_SIZE:-128}" server.js
     ports:
       - "127.0.0.1:39180:6080"
     environment:
@@ -25,7 +38,6 @@ services:
       CAMOFOX_DISABLE_DEFAULT_ADDONS: "true"
     volumes:
       - "${APP_DATA_DIR}/data:/data"
-      - "${APP_DATA_DIR}/umbrel-start.sh:/umbrel-start.sh:ro"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9377/health"]
       interval: 30s

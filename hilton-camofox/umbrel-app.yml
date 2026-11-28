@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Headless browser automation over a local API
 category: developer
-version: "1.19.1"
+version: "1.19.2"
 port: 39178
 description: >-
   Run a headless Firefox-based browser that automation clients can control
@@ -21,7 +21,7 @@ gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Add a VNC on/off setting and a separate viewer password.
+releaseNotes: Fix startup after updating an existing installation.
 dependencies: []
 storage:
   dataRoot: data
