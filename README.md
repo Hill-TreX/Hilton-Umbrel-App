@@ -21,6 +21,7 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 | OpenShorts | Media | 39177 | [Source](https://github.com/mutonby/openshorts) |
 | Camofox Browser | Developer | 39178 | [Source](https://github.com/jo-inc/camofox-browser) |
 | Chatwoot | Productivity | 39179 | [Source](https://github.com/chatwoot/chatwoot) |
+| OpenCut | Media | 39181 | [Source](https://github.com/OpenCut-app/opencut-classic) |
 
 ## Repository layout
 
@@ -75,6 +76,10 @@ To enable the visual browser, open **Camofox Browser → Settings → Advanced �
 ### Chatwoot
 
 Wait for the first startup to prepare the database, then open Chatwoot through Umbrel and complete the first-admin wizard. The local URL defaults to your Umbrel hostname on port 39179. For customer-facing widgets or webhooks, finish onboarding first, set `FRONTEND_URL` in the Umbrel app settings to a reachable HTTPS URL, and turn off **Require Umbrel login** for Chatwoot so customers and integrations can reach it. Chatwoot authenticates staff through its own login. Configure SMTP if you want email invitations or password resets.
+
+### OpenCut
+
+OpenCut uses the archived Classic editor while upstream develops the rewrite. The first install builds a pinned copy of the Classic web editor on your Umbrel. Open it over HTTPS so browser storage and media APIs work. The editor opens on Projects. Use the same browser profile and URL to access previous projects. Umbrel stores the app database, while projects and imported media stay in your browser.
 
 ## Support
 

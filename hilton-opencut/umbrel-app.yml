@@ -1,0 +1,31 @@
+manifestVersion: 1
+id: hilton-opencut
+name: OpenCut
+tagline: Edit videos in your browser
+category: media
+version: "0.1.0"
+port: 39181
+description: >-
+  Import footage, trim clips on a timeline, add text and audio, and export
+  from your browser. This package runs OpenCut Classic, the original OpenCut
+  editor. Projects and imported footage are stored in the browser profile
+  you use to open the app.
+developer: OpenCut
+website: https://opencut.app/
+repo: https://github.com/OpenCut-app/opencut-classic
+path: /projects
+requiresHttps: true
+icon: https://raw.githubusercontent.com/OpenCut-app/opencut-classic/cf5e79e919144200294fb9fed22a222592a0aeea/apps/web/public/icons/android-icon-192x192.png
+gallery:
+  - https://raw.githubusercontent.com/OpenCut-app/opencut-classic/cf5e79e919144200294fb9fed22a222592a0aeea/apps/web/public/landing-page-dark.png
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package for OpenCut Classic.
+dependencies: []
+storage:
+  dataRoot: data
+environment:
+  - name: BETTER_AUTH_URL
+    services: [server]
+    note: Override the HTTPS origin used for OpenCut accounts when opening through a different hostname.
