@@ -3,7 +3,7 @@ id: hilton-kdenlive
 name: Kdenlive
 tagline: Edit videos with a full desktop timeline in your browser
 category: media
-version: "26.08.3"
+version: "26.08.3-1"
 port: 39182
 description: >-
   Run the Kdenlive desktop editor on your Umbrel and control it from your
@@ -23,7 +23,7 @@ gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Initial Hilton community package using LinuxServer's Kdenlive image.
+releaseNotes: Allow the Selkies Apps installer to open its terminal.
 dependencies: []
 storage:
   dataRoot: data
