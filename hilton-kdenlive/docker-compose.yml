@@ -1,0 +1,19 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hilton-kdenlive_server_1
+      APP_PORT: 3000
+
+  server:
+    image: ghcr.io/linuxserver/kdenlive@sha256:d92a690de44c24bb03fdca13e23e8b949dce36ba981cc28767162ec7de724e93
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      CUSTOM_USER: kdenlive
+      PASSWORD: "${APP_PASSWORD:?Umbrel app password is required}"
+      DISABLE_SUDO: "true"
+      DISABLE_TERMINALS: "true"
+    volumes:
+      - "${APP_DATA_DIR}/data:/config"

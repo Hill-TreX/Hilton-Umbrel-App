@@ -22,6 +22,7 @@ https://github.com/Hill-TreX/Hilton-Umbrel-App
 | Camofox Browser | Developer | 39178 | [Source](https://github.com/jo-inc/camofox-browser) |
 | Chatwoot | Productivity | 39179 | [Source](https://github.com/chatwoot/chatwoot) |
 | OpenCut | Media | 39181 | [Source](https://github.com/OpenCut-app/opencut-classic) |
+| Kdenlive | Media | 39182 | [Source](https://github.com/KDE/kdenlive) |
 
 ## Repository layout
 
@@ -80,6 +81,10 @@ Wait for the first startup to prepare the database, then open Chatwoot through U
 ### OpenCut
 
 OpenCut uses the archived Classic editor while upstream develops the rewrite. The first install builds a pinned copy of the Classic web editor on your Umbrel. Open it over HTTPS so browser storage and media APIs work. The editor opens on Projects. Use the same browser profile and URL to access previous projects. Umbrel stores the app database, while projects and imported media stay in your browser.
+
+### Kdenlive
+
+Open Kdenlive over HTTPS from Umbrel. Sign in with username `kdenlive` and the app password shown by Umbrel. Upload footage through the session's **Files** panel or drag it into the session. Save projects and exports in **Desktop** so you can download them from the Files panel. The editor renders on Umbrel. This package uses the [LinuxServer image](https://docs.linuxserver.io/images/docker-kdenlive/).
 
 ## Support
 

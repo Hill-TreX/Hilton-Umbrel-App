@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: hilton-kdenlive
+name: Kdenlive
+tagline: Edit videos with a full desktop timeline in your browser
+category: media
+version: "26.08.3"
+port: 39182
+description: >-
+  Run the Kdenlive desktop editor on your Umbrel and control it from your
+  browser. Trim and arrange video, mix voiceover and music, add subtitles,
+  and render horizontal or vertical videos. Import footage through the
+  session's Files panel and save projects and renders in Desktop to keep
+  them in Umbrel app storage.
+developer: KDE
+website: https://kdenlive.org/
+repo: https://github.com/KDE/kdenlive
+path: "/"
+requiresHttps: true
+defaultUsername: kdenlive
+deterministicPassword: true
+icon: https://kdenlive.org/trademark-logo/kdenlive.svg
+gallery: []
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
+releaseNotes: Initial Hilton community package using LinuxServer's Kdenlive image.
+dependencies: []
+storage:
+  dataRoot: data
