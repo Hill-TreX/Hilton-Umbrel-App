@@ -14,23 +14,23 @@ description: >-
 developer: Jo Inc
 website: https://github.com/Hill-TreX/camofox-browser
 repo: https://github.com/Hill-TreX/camofox-browser
-path: /health
+path: /vnc.html?autoconnect=true&resize=scale
 deterministicPassword: true
 icon: https://raw.githubusercontent.com/jo-inc/camofox-browser/31376c27db94204ffdc635ae71a7f61328e91a5e/fox.png
 gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Switch to custom Hill-TreX/camofox-browser image with custom persistence, config, and fixed MCP code-mode.
+releaseNotes: Switch to custom Hill-TreX/camofox-browser image with noVNC enabled by default as the Umbrel UI, plus localhost:9377 API for agents.
 dependencies: []
 storage:
   dataRoot: data
 environment:
   - name: ENABLE_VNC
     services: [server]
-    default: "off"
-    options: ["off", "on"]
-    note: Turn the noVNC viewer on or off. The viewer requires VNC_PASSWORD.
+    default: "1"
+    options: ["1", "0"]
+    note: Enable or disable the noVNC browser viewer (on by default).
   - name: VNC_PASSWORD
     services: [server]
-    note: Set a separate viewer password. VNC authentication uses the first eight characters.
+    note: Optional extra VNC password (leave empty to rely on Umbrel auth).
