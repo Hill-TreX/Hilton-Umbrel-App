@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Headless browser automation over a local API
 category: developer
-version: "1.19.4"
+version: "1.19.5"
 port: 39178
 description: >-
   Run a headless Firefox-based browser that automation clients can control
@@ -21,7 +21,7 @@ gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Enable Camoufox default uBlock Origin (UBO) extension by setting CAMOFOX_DISABLE_DEFAULT_ADDONS=false.
+releaseNotes: Mount writable persistent addons directory so Camoufox downloads and loads uBlock Origin (UBO) cleanly.
 dependencies: []
 storage:
   dataRoot: data
