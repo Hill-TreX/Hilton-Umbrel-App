@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: hilton-download-manager
+name: Download Manager
+tagline: Pure-Rust AI-agent download manager for HTTP/HTTPS and BitTorrent
+category: files
+version: "1.0.0"
+port: 39183
+description: >-
+  Fast, standalone pure-Rust download manager built for AI agents and
+  human monitoring. Features multi-chunk HTTP/HTTPS acceleration, native
+  BitTorrent/magnet support, crash-safe byte-level resume, FCFS queueing,
+  automatic .zip extraction, and a local REST API on 127.0.0.1:8765.
+  Mounts your Jellyfin external Videos drive (/Videos/Movies and
+  /Videos/Series) alongside Umbrel Downloads (/downloads).
+developer: Hill-TreX
+website: https://github.com/Hill-TreX/DownloadManagerPrototype
+repo: https://github.com/Hill-TreX/DownloadManagerPrototype
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/Hill-TreX/DownloadManagerPrototype/main/public/favicon.png
+gallery:
+  - https://raw.githubusercontent.com/Hill-TreX/DownloadManagerPrototype/main/docs/screenshot.png
+submitter: Hill-TreX
+submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
+support: https://github.com/Hill-TreX/DownloadManagerPrototype/issues
+releaseNotes: Initial release with pure-Rust HTTP/HTTPS + BitTorrent engine, FCFS queue, auto-unzip, and Jellyfin /Videos mount.
+dependencies: []
+storage:
+  dataRoot: data
