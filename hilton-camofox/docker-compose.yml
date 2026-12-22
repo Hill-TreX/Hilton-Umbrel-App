@@ -21,8 +21,8 @@ services:
       VNC_RESOLUTION: 1920x1080
       VNC_PASSWORD: ""
       VNC_BIND: 0.0.0.0
-      # Avoid a first-launch download that can block browser startup.
-      CAMOFOX_DISABLE_DEFAULT_ADDONS: "true"
+      # Keep Camoufox's default uBlock Origin (UBO) extension enabled
+      CAMOFOX_DISABLE_DEFAULT_ADDONS: "false"
     volumes:
       - "${APP_DATA_DIR}/data:/data"
     healthcheck:
