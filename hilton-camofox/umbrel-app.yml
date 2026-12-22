@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Headless browser automation over a local API
 category: developer
-version: "1.19.2"
+version: "1.19.3"
 port: 39178
 description: >-
   Run a headless Firefox-based browser that automation clients can control
@@ -12,8 +12,8 @@ description: >-
   bearer token. Browser profiles are stored on your Umbrel. Enable the
   optional noVNC viewer in the app’s advanced settings.
 developer: Jo Inc
-website: https://github.com/jo-inc/camofox-browser
-repo: https://github.com/jo-inc/camofox-browser
+website: https://github.com/Hill-TreX/camofox-browser
+repo: https://github.com/Hill-TreX/camofox-browser
 path: /health
 deterministicPassword: true
 icon: https://raw.githubusercontent.com/jo-inc/camofox-browser/31376c27db94204ffdc635ae71a7f61328e91a5e/fox.png
@@ -21,7 +21,7 @@ gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Fix startup after updating an existing installation.
+releaseNotes: Switch to custom Hill-TreX/camofox-browser image with custom persistence, config, and fixed MCP code-mode.
 dependencies: []
 storage:
   dataRoot: data

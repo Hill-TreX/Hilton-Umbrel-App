@@ -6,7 +6,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/jo-inc/camofox-browser:1.19.0@sha256:49f8e02f9fb0e191b406845482745efc72f835db06789e3a34e77a6ff1497046
+    image: ghcr.io/hill-trex/camofox-browser:1.19.3
     init: true
     restart: unless-stopped
     shm_size: 512m
@@ -25,6 +25,7 @@ services:
 
         exec node "--max-old-space-size=$${MAX_OLD_SPACE_SIZE:-128}" server.js
     ports:
+      - "127.0.0.1:9377:9377"
       - "127.0.0.1:39180:6080"
     environment:
       CAMOFOX_BIND_HOST: 0.0.0.0
