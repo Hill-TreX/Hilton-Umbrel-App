@@ -1,36 +1,27 @@
 manifestVersion: 1
 id: hilton-camofox
 name: Camofox Browser
-tagline: Headless browser automation over a local API
+tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "1.19.5"
-port: 39178
+version: "2.0.0"
+port: 9377
 description: >-
-  Run a headless Firefox-based browser that automation clients can control
-  through an HTTP API. Open the app to view service status. Configure your
-  client with the app URL and use the app password shown by Umbrel as the
-  bearer token. Browser profiles are stored on your Umbrel. Enable the
-  optional noVNC viewer in the app’s advanced settings.
+  Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
+  and authenticated MCP HTTP API behind a single Umbrel web port.
 developer: Jo Inc
 website: https://github.com/Hill-TreX/camofox-browser
 repo: https://github.com/Hill-TreX/camofox-browser
-path: /vnc.html?autoconnect=true&resize=scale
+path: /vault
 deterministicPassword: true
 icon: https://raw.githubusercontent.com/jo-inc/camofox-browser/31376c27db94204ffdc635ae71a7f61328e91a5e/fox.png
 gallery: []
 submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
-releaseNotes: Mount writable persistent addons directory so Camoufox downloads and loads uBlock Origin (UBO) cleanly.
+releaseNotes: >-
+  Single-origin port 9377 behind Umbrel proxy with authenticated same-origin
+  /novnc Live View, Vault dashboard, unified /home/camofox/.camofox data mount,
+  and narrow MCP API proxy whitelist protected by Camofox bearer auth.
 dependencies: []
 storage:
   dataRoot: data
-environment:
-  - name: ENABLE_VNC
-    services: [server]
-    default: "1"
-    options: ["1", "0"]
-    note: Enable or disable the noVNC browser viewer (on by default).
-  - name: VNC_PASSWORD
-    services: [server]
-    note: Optional extra VNC password (leave empty to rely on Umbrel auth).

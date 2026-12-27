@@ -2,30 +2,27 @@ services:
   app_proxy:
     environment:
       APP_HOST: hilton-camofox_server_1
-      APP_PORT: 6080
+      APP_PORT: 9377
+      PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript"
 
   server:
-    image: ghcr.io/hill-trex/camofox-browser:1.19.3
+    image: ghcr.io/hill-trex/camofox-browser:2.0.0
     init: true
     restart: unless-stopped
-    shm_size: 512m
-    ports:
-      - "127.0.0.1:9377:9377"
-      - "127.0.0.1:39180:6080"
+    shm_size: 1g
     environment:
+      NODE_ENV: production
       CAMOFOX_BIND_HOST: 0.0.0.0
+      CAMOFOX_PORT: "9377"
       CAMOFOX_ACCESS_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
-      CAMOFOX_PROFILE_DIR: /data/profiles
-      CAMOFOX_CRASH_REPORT_ENABLED: "false"
-      ENABLE_VNC: "1"
+      CAMOFOX_API_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
+      VNC_BIND: 127.0.0.1
+      VNC_RFB_BIND: 127.0.0.1
       VNC_RESOLUTION: 1920x1080
-      VNC_PASSWORD: ""
-      VNC_BIND: 0.0.0.0
-      # Keep Camoufox's default uBlock Origin (UBO) extension enabled
       CAMOFOX_DISABLE_DEFAULT_ADDONS: "false"
+      MAX_OLD_SPACE_SIZE: "512"
     volumes:
-      - "${APP_DATA_DIR}/data:/data"
-      - "${APP_DATA_DIR}/data/addons:/opt/camoufox-cache/camoufox/addons"
+      - "${APP_DATA_DIR}/data:/home/camofox/.camofox"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9377/health"]
       interval: 30s
