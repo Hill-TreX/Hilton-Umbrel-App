@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.1"
+version: "2.0.2"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,9 +19,9 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Fix same-origin noVNC Live View WebSocket path and reverse-proxy Origin check,
-  add Overview KPI inspection popovers, fix mobile sidebar Appearance toggle,
-  and restrict Last agent action feed to real agent API routes.
+  Add Live View tab switcher bar to switch between open Firefox windows directly,
+  show umbrel.local in the sidebar session footer, and add a Show network IP
+  toggle on the API Keys page.
 dependencies: []
 storage:
   dataRoot: data
