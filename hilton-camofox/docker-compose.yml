@@ -6,10 +6,12 @@ services:
       PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript"
 
   server:
-    image: ghcr.io/hill-trex/camofox-browser:2.0.5
+    image: ghcr.io/hill-trex/camofox-browser:2.0.6
     init: true
     restart: unless-stopped
     shm_size: 1g
+    devices:
+      - /dev/dri:/dev/dri
     environment:
       NODE_ENV: production
       CAMOFOX_BIND_HOST: 0.0.0.0
