@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.3"
+version: "2.0.4"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,10 +19,8 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Add Files manager with multi-select, ZIP progress, and unified camofox_files
-  MCP tool; new /sign-in page with Email + Password and Access Key auth; new
-  /account page with profile photo, TOTP authenticator MFA, active sessions,
-  and security history.
+  Pre-bake uBlock Origin (UBO) into the Docker image and seed the persistent
+  addons volume on startup so bundled addons appear immediately on Umbrel.
 dependencies: []
 storage:
   dataRoot: data
