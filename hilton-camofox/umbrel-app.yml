@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.2"
+version: "2.0.3"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -11,7 +11,7 @@ description: >-
 developer: Jo Inc
 website: https://github.com/Hill-TreX/camofox-browser
 repo: https://github.com/Hill-TreX/camofox-browser
-path: /vault
+path: /overview
 deterministicPassword: true
 icon: https://raw.githubusercontent.com/jo-inc/camofox-browser/31376c27db94204ffdc635ae71a7f61328e91a5e/fox.png
 gallery: []
@@ -19,9 +19,10 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Add Live View tab switcher bar to switch between open Firefox windows directly,
-  show umbrel.local in the sidebar session footer, and add a Show network IP
-  toggle on the API Keys page.
+  Add Files manager with multi-select, ZIP progress, and unified camofox_files
+  MCP tool; new /sign-in page with Email + Password and Access Key auth; new
+  /account page with profile photo, TOTP authenticator MFA, active sessions,
+  and security history.
 dependencies: []
 storage:
   dataRoot: data
