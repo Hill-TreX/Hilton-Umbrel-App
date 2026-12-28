@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.9"
+version: "2.0.10"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,8 +19,8 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Declare official umbrelOS GPU permission so host iGPU/eGPU is dynamically
-  injected into the container.
+  Fix camofox_record Xvfb display detection on DISPLAY=:0 inside Docker and use
+  the live virtualDisplay handle directly for hardware h264_vaapi recording.
 dependencies: []
 permissions:
   - GPU
