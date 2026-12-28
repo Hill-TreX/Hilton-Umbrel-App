@@ -10,18 +10,6 @@ services:
     init: true
     restart: unless-stopped
     shm_size: 1g
-    devices:
-      - /dev/dri:/dev/dri
-    group_add:
-      - "44"
-      - "104"
-      - "105"
-      - "106"
-      - "107"
-      - "108"
-      - "109"
-      - "992"
-      - "993"
     environment:
       NODE_ENV: production
       CAMOFOX_BIND_HOST: 0.0.0.0
