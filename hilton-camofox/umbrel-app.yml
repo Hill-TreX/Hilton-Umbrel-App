@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.7"
+version: "2.0.8"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,11 +19,9 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Add camofox_record MCP tool saving live MP4 captures into /screen capture,
-  serve /sign-in and dashboard static icons/fonts/logo without auth errors,
-  serve noVNC static assets directly from Express to eliminate ECONNRESET on
-  Live View load, enable Firefox VA-API (MOZ_DISABLE_RDD_SANDBOX=1), and add
-  host GPU render/video group_add access for /dev/dri.
+  Add Intel i965 VA-API fallback, Firefox hardware video decode & WebRender
+  prefs, diagnostic gpu probe reason in /health, full-card click behavior on
+  the Memory KPI card, and app_proxy whitelist for public UI icons and /record/*.
 dependencies: []
 storage:
   dataRoot: data
