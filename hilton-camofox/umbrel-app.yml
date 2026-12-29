@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.13"
+version: "2.0.14"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,9 +19,8 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Fix zero-knowledge ARIA snapshot password/secret redaction, Radix/Base-UI pointer
-  click handling, Vault autoSubmit support, real-time browser notifications with
-  sound chime, and /docs OpenAPI UI inside Docker.
+  Fix Radix/Base-UI dropdown pointerdown click fallback, Vault autoSubmit button
+  lookup, double-fill value replacement, and spaced OTP digit redaction.
 dependencies: []
 permissions:
   - GPU
