@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.17"
+version: "2.0.18"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,8 +19,8 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Display build-time APP_VERSION pill beside the Camofox logo in the dashboard
-  sidebar header (auto-injected from Docker release tag).
+  Added /changelog page driven by CHANGELOG.md and restored the version-aware
+  sidebar What's new card that opens /changelog and stays dismissed until the next release.
 dependencies: []
 permissions:
   - GPU
