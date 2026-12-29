@@ -3,7 +3,7 @@ services:
     environment:
       APP_HOST: hilton-camofox_server_1
       APP_PORT: 9377
-      PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript,/vault/icons/*,/vault/fonts/*,/vault/camofox.png,/record/*"
+      PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript,/vault/icons/*,/vault/fonts/*,/vault/camofox.png,/record/*,/files/api/*"
 
   server:
     image: ghcr.io/hill-trex/camofox-browser:2.0.15

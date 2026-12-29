@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.15"
+version: "2.0.16"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,8 +19,8 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Split dashboard plugin into modular route files and fix Base-UI / Radix menu
-  DOM pointerdown fallback (removed cross-realm view: window TypeError).
+  Whitelist /files/api/* in Umbrel app_proxy so camofox_files and camofox_record
+  list/delete work over Bearer-token MCP calls without app-auth redirects.
 dependencies: []
 permissions:
   - GPU
