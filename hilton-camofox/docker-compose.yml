@@ -6,7 +6,7 @@ services:
       PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript,/vault/icons/*,/vault/fonts/*,/vault/camofox.png,/record/*"
 
   server:
-    image: ghcr.io/hill-trex/camofox-browser:2.0.11
+    image: ghcr.io/hill-trex/camofox-browser:2.0.12
     init: true
     restart: unless-stopped
     shm_size: 1g

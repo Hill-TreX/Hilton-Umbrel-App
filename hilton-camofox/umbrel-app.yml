@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.11"
+version: "2.0.12"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,9 +19,9 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Add low-latency H.264 Live View streaming over same-origin WebSocket/MSE with
-  automatic Intel VA-API / NVENC / libx264 encoding, xdotool control forwarding,
-  and automatic noVNC fallback.
+  Add active Xvfb display & cross-platform GPU auto-detection, white-labeled /live
+  view with close-tab buttons and animated settings drawer, and UI Proxy & Location
+  configuration without .env editing.
 dependencies: []
 permissions:
   - GPU
