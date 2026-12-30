@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.19"
+version: "2.0.20"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,9 +19,9 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Live Files UI refresh with no-store caching and Refresh button, unified durable
-  downloads into /downloads, graceful attachment navigation, non-PDF fetch_current,
-  and CORS-safe cross-origin image extraction.
+  Unify Browser Downloads with Files Downloads (no-store + Open in Files),
+  custom fetch_current filename, mcpPath exposed for /downloads and /screen capture,
+  and upstream v1.20 session teardown timeout + hono/cross-spawn overrides.
 dependencies: []
 permissions:
   - GPU
