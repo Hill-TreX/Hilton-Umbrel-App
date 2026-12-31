@@ -3,7 +3,7 @@ services:
     environment:
       APP_HOST: hilton-camofox_server_1
       APP_PORT: 9377
-      PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript,/vault/icons/*,/vault/fonts/*,/vault/camofox.png,/record/*,/files/api/*"
+      PROXY_AUTH_WHITELIST: "/health,/tabs,/tabs/*,/sessions/*,/vault/lookup,/youtube/transcript,/vault/icons/*,/vault/fonts/*,/vault/camofox.png,/record/*,/files/api/*,/.well-known/*,/oauth/register,/oauth/token,/oauth/revoke,/mcp"
 
   server:
     image: ghcr.io/hill-trex/camofox-browser:2.0.21
@@ -14,8 +14,6 @@ services:
       NODE_ENV: production
       CAMOFOX_BIND_HOST: 0.0.0.0
       CAMOFOX_PORT: "9377"
-      CAMOFOX_ACCESS_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
-      CAMOFOX_API_KEY: "${APP_PASSWORD:?Umbrel app password is required}"
       VNC_BIND: 127.0.0.1
       VNC_RFB_BIND: 127.0.0.1
       VNC_RESOLUTION: 1920x1080
