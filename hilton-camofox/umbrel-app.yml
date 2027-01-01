@@ -3,7 +3,7 @@ id: hilton-camofox
 name: Camofox Browser
 tagline: Anti-detect browser, Vault, and Live View over one authenticated origin
 category: developer
-version: "2.0.22"
+version: "2.0.23"
 port: 9377
 description: >-
   Run Camofox with its dashboard, encrypted Vault, same-origin noVNC Live View,
@@ -19,9 +19,9 @@ submitter: Hill-TreX
 submission: https://github.com/Hill-TreX/Hilton-Umbrel-App
 support: https://github.com/Hill-TreX/Hilton-Umbrel-App/issues
 releaseNotes: >-
-  Added 1-click Tailscale integration (Integrations -> Tailscale) with automatic
-  public HTTPS via Tailscale Funnel for Claude, Cursor, Gemini, and mobile clients,
-  plus default-password safety checks and live HTTPS URL switching in API & MCP.
+  Added custom .xpi Firefox addon upload/removal in Configuration -> Addons,
+  per-tab viewport and dark/light colorScheme on tab creation, cropped region clip
+  on screenshots, and bounded 3s timeout on stale DOM clicks.
 dependencies: []
 permissions:
   - GPU
